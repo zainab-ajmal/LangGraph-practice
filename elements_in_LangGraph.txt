@@ -1,0 +1,36 @@
+1. State is a shared data structure that holds the current information or context of the entire application. 
+It is like the application's memory, keeping track of the data variables and data that nodes can access and modify as they execute.
+
+2. Nodes are individual functions or operators that perform specific tasks on receiving input (often the current state), processes it 
+and produces an output or an updated state.
+
+3. Graph maps out how different tasks (nodes) are connected and executing. 
+
+The nodes on a graph are connected through edges, edges represent the flow of execution. 
+
+Conditional edge is a type of edge which decides what next node should be executed based on some specific condtion
+
+- Start node is a virtual entry point in LangGraph, this is where the workflow begins. It is just a starting postion and doesn't perform any 
+operation itself
+
+- End node indicates the conclusion of the workflow. 
+
+- Tools are specialized functions that node can use to perform tasks
+
+Nodes are part of the graph structure while tools are functionalities within nodes
+
+
+- ToolNode is a special kind of node that whose main job is to run a tool. It connects the tool's 
+output back into the state so other nodes can also access the information 
+
+- StateGraph is a class used to build and compile the graph structure. 
+It manages all the nodes, edges, ensuring that the workflow operates in a unified way
+
+- Runnable is an executable components that performs a specific task within an AI workflow
+
+- Types of messages:
+1. AI message
+2. Human message
+3. System message
+4. Function message
+5. Tool message

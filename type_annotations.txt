@@ -1,0 +1,52 @@
+DIFF BETWEEN A NORMAL DICTIONARY AND A TYPED DICTIONARY:
+
+a normal dictionary has a structure like: {"key":"value"}, e.g. {"month":"january","year":2004}
+whereas typed dictionary is implemented as a class, e.g.
+
+from typing import TypedDict
+class Movie(TypedDict):
+    name : str
+    year : int
+
+movie = Movie(name="Mouse",year=2020)
+
+benefits of a typed dictionary:
+1. Type safety - as we explicitly define the data structures
+2. Enhanced Readability - makes debugging easier
+
+UNION:
+helps in accepting different data types, e.g.
+
+from typing import Union
+
+def square(x:Union[int,float]) -> float 
+    return x*x
+
+this shows the x can either be an int or a float, with the return type being a float. 
+(this type of safety check is important on high level)
+
+
+USING OPTIONAL
+
+from typing import Optional 
+
+def nice_msg(name:Optional[str]) -> None:
+    if name is None:
+        print("Hey random person!")
+    else:
+        print(f"Hi there,{name}!")
+
+USING ANY
+
+from typing import Any
+
+def print_value(x:Any):
+    print(x)
+
+this simply means that everything is allowed!
+
+USING LAMBDA
+
+square = lambda x: x*x
+
+lambda is used for writing small fucntions

@@ -1,0 +1,6 @@
+.venv
+venv
+.env
+document.txt
+poem.txt
+drafter.py
